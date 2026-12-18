@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Sleep;
 
 afterEach(function (): void {
@@ -25,7 +26,7 @@ it('stops the other process group, children included, when one process ends', fu
         ->assertExitCode(3);
 
     $child = (int) file_get_contents($marker);
-    unlink($marker);
+    File::delete($marker);
 
     // A killed child can linger as a zombie until whichever process inherited it reaps it; that
     // still counts as stopped.

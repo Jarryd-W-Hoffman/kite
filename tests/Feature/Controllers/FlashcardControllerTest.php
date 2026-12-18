@@ -10,6 +10,7 @@ use App\Services\Flashcards\Card;
 use App\Services\Flashcards\ScheduleStore;
 use App\Services\NoteLocks;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\File;
 
 beforeEach(function (): void {
     $this->vault = vaultWithFiles([
@@ -116,7 +117,7 @@ it('ignores a damaged schedule file and entries it can’t read', function (): v
 });
 
 it('skips flashcard notes whose file has gone', function (): void {
-    unlink($this->vault->path.'/Spanish.md');
+    File::delete($this->vault->path.'/Spanish.md');
 
     expect(array_column(resolve(LoadFlashcards::class)->handle($this->vault, '2026-10-16')['decks'], 'name'))->toBe(['General']);
 });

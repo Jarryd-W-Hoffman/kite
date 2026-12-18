@@ -32,5 +32,5 @@ it('ignores stored preferences it can’t read', function (): void {
         ->assertSeeIn('@note-editor', 'Note')
         ->assertSee('Inner')
         ->assertScript("document.querySelector('aside[aria-label=Sidebar]').getBoundingClientRect().width", 256)
-        ->assertScript(JS_ERRORS, '[]');
+        ->assertNoJavaScriptErrors();
 });

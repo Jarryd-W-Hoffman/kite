@@ -14,6 +14,7 @@ use App\Models\ColourGroup;
 use App\Models\Note;
 use App\Models\Vault;
 use App\Services\Settings;
+use Illuminate\Support\Facades\File;
 
 beforeEach(function (): void {
     $this->vault = vaultWithFiles([
@@ -78,7 +79,7 @@ function treeChanges(): array
         'renamed note' => fn () => resolve(RenameNote::class)->handle($this->kite, 'Projects/Kite Two.md'),
         'deleted note' => fn () => $this->delete(route('notes.destroy', [$this->vault, $this->kite])),
         'removed on disk' => function (): void {
-            unlink($this->vault->path.'/Ideas.md');
+            File::delete($this->vault->path.'/Ideas.md');
             resolve(IndexVault::class)->handle($this->vault);
         },
         'new folder' => fn () => resolve(CreateFolder::class)->handle($this->vault, 'Archive'),

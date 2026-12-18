@@ -108,7 +108,7 @@ it('sends interface errors only when reports are on, scrubbed and tagged', funct
 
 it("reports the server's own errors once turned on, scrubbed", function (): void {
     $sent = fakeSentry();
-    Route::get('/kite-test-boom', fn () => throw new RuntimeException('Broke on /home/someone/Notes/a.md'));
+    Route::get('/kite-test-boom', fn (): never => throw new RuntimeException('Broke on /home/someone/Notes/a.md'));
 
     $this->get('/kite-test-boom')->assertServerError();
     expect($sent)->toHaveCount(0);

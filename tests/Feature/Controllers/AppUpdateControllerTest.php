@@ -20,14 +20,14 @@ it('installs a downloaded update only in the desktop app', function (): void {
 });
 
 it('treats the app quitting before it answers as success', function (): void {
-    Http::fake(fn () => throw new ConnectionException('cURL error 52: Empty reply from server'));
+    Http::fake(fn (): never => throw new ConnectionException('cURL error 52: Empty reply from server'));
     config(['nativephp-internal.running' => true, 'nativephp-internal.secret' => 'secret']);
 
     $this->withHeader('X-NativePHP-Secret', 'secret')->post(route('app-update.store'))->assertNoContent();
 });
 
 it('still fails when installing goes wrong for another reason', function (): void {
-    Http::fake(fn () => throw new RuntimeException('Something else broke'));
+    Http::fake(fn (): never => throw new RuntimeException('Something else broke'));
     config(['nativephp-internal.running' => true, 'nativephp-internal.secret' => 'secret']);
 
     $this->withoutExceptionHandling();

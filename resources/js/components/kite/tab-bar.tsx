@@ -38,7 +38,10 @@ export function TabBar({ vault, current, notes }: Props) {
 
         setState(next);
 
-        if (closing === currentKey) {
+        // A pinned tab stays open, so there's nowhere to go.
+        const closed = !next.tabs.some((tab) => tabKey(tab) === closing);
+
+        if (closed && closing === currentKey) {
             router.visit(
                 target === null
                     ? showVault(vault.id)
