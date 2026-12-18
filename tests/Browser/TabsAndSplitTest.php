@@ -83,6 +83,7 @@ it('keeps pinned tabs when opening other notes', function (): void {
         ->assertSeeIn('@note-preview', 'Beta')
         ->click('[aria-label="Unpin Beta"]')
         ->assertPresent('[aria-label="Close Beta"]')
+        ->assertPathIs('/vaults/'.$vault->id.'/notes/'.noteId('Beta.md'))
         ->assertNoJavaScriptErrors();
 });
 
@@ -101,7 +102,7 @@ it('keeps tabs saved before tabs could hold pages', function (): void {
         ->assertPresent('[aria-label="Unpin Beta"]')
         ->assertAttribute('[role=tab][aria-selected=true] a', 'title', 'Alpha')
         ->assertScript("JSON.parse(localStorage.getItem('kite:tabs:{$vault->id}')).active", "note:{$alpha}")
-        ->assertScript(JS_ERRORS, '[]');
+        ->assertNoJavaScriptErrors();
 });
 
 it('drops tabs whose note has gone, and keeps tab titles current', function (): void {
