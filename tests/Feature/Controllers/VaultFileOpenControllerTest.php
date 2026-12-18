@@ -7,6 +7,7 @@ use App\Actions\IndexVault;
 use App\Actions\LoadWorkspace;
 use App\Models\Vault;
 use App\Services\SystemOpener;
+use Illuminate\Support\Facades\File;
 use Native\Desktop\Facades\Shell;
 
 it('opens an attachment in its own app, only in the desktop app', function (): void {
@@ -57,7 +58,7 @@ it('lists attachments for the file tree, and moves the tree on when they come an
 
     expect($revision())->toBe($before);
 
-    unlink($vault->path.'/attachments/b.png');
+    File::delete($vault->path.'/attachments/b.png');
     $index->handle($vault);
 
     expect($revision())->toBe($before + 1);

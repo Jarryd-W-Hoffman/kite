@@ -8,6 +8,7 @@ use App\Models\Vault;
 use App\Services\VaultFilesystem;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use InvalidArgumentException;
 use Symfony\Component\Yaml\Yaml;
 use Throwable;
@@ -59,7 +60,7 @@ final readonly class ImportNotionExport
             }
 
             array_map(fn (ZipArchive $archive): bool => $archive->close(), $archives);
-            array_map(unlink(...), $temporary);
+            array_map(File::delete(...), $temporary);
         }
     }
 

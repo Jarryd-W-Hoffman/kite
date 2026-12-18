@@ -54,7 +54,7 @@ it('lists files by extension and imports files atomically', function (): void {
     $source = tempnam(sys_get_temp_dir(), 'kite');
     file_put_contents($source, 'imported');
     $files->import($vault, 'nested/d.png', $source);
-    unlink($source);
+    File::delete($source);
 
     expect(array_keys($files->filesWithExtensions($vault, ['png', 'pdf'])))->toBe(['a.PNG', 'b.pdf', 'nested/d.png'])
         ->and($files->filesWithExtensions($vault, []))->toBe([])

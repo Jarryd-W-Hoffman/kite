@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Actions\IndexVault;
 use App\Models\Note;
 use App\Services\Settings;
+use Illuminate\Support\Facades\File;
 
 it('opens Welcome as a tab beside notes', function (): void {
     config(['nativephp.version' => '0.2.0']);
@@ -59,7 +60,7 @@ it("shows this version's changelog entry", function (): void {
         ->assertSeeIn('@changelog-entry', 'A Welcome tab beside your notes')
         ->assertNoJavaScriptErrors();
 
-    unlink($path);
+    File::delete($path);
 });
 
 it('asks once about crash reports, and remembers the answer', function (): void {

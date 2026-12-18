@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Models\Vault;
 use App\Services\Settings;
+use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia;
 
 it('shows the Welcome tab inside the vault', function (): void {
@@ -79,5 +80,5 @@ it("passes this version's changelog entry as HTML", function (): void {
     $this->get(route('welcome.show', vaultWithFiles()))
         ->assertInertia(fn (AssertableInertia $page): AssertableInertia => $page->where('whats_new', null));
 
-    unlink($path);
+    File::delete($path);
 });

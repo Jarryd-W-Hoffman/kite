@@ -16,7 +16,7 @@ beforeEach(function (): void {
         'Home.md' => "# Home\n\nSee [[Ideas]]. #project\n\n\$e^{i\\pi} + 1 = 0\$\n\n```mermaid\ngraph TD\n  A --> B\n```\n\n![[dot.png]]\n\n![[Ideas]]",
         'Ideas.md' => "# Ideas\n\nBack to [[Home]]",
         'Spanish.md' => "# Spanish #flashcards/spanish\n\nperro :: dog",
-        'dot.png' => (string) base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', true),
+        'dot.png' => base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', true),
     ]);
     resolve(IndexAttachments::class)->handle($this->vault);
     resolve(IndexVault::class)->handle($this->vault);

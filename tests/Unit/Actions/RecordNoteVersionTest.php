@@ -8,6 +8,7 @@ use App\Actions\SaveNote;
 use App\Enums\VersionSource;
 use App\Models\Note;
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\File;
 
 beforeEach(function (): void {
     $this->vault = vaultWithFiles(['Note.md' => 'original']);
@@ -72,7 +73,7 @@ it('keeps only the newest versions', function (): void {
 });
 
 it('saves a note whose file disappeared without a previous version', function (): void {
-    unlink($this->vault->path.'/Note.md');
+    File::delete($this->vault->path.'/Note.md');
 
     resolve(SaveNote::class)->handle($this->note, 'back again');
 

@@ -8,6 +8,7 @@ use App\Actions\RenderMarkdown;
 use App\Models\Note;
 use App\Models\Vault;
 use App\Services\Markdown\NoteEmbedRenderer;
+use Illuminate\Support\Facades\File;
 use League\CommonMark\Node\Block\Paragraph;
 use League\CommonMark\Renderer\ChildNodeRendererInterface;
 
@@ -74,7 +75,7 @@ it('reports missing sections and leaves unresolved or deleted embeds as links', 
         'Guide.md' => '# Guide',
         'Gone.md' => 'soon deleted',
     ]);
-    unlink($vault->path.'/Gone.md');
+    File::delete($vault->path.'/Gone.md');
 
     expect(renderNote($vault, 'Home.md'))
         ->toContain('data-state="missing-section"')
