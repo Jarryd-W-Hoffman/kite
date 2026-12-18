@@ -45,5 +45,5 @@ it('shows notes further away in the local graph, and remembers how far', functio
     $page->navigate(route('notes.show', [$this->vault, Note::query()->where('title', 'D')->sole()]))
         ->assertAttribute('@local-graph-depth-2', 'aria-pressed', 'true')
         ->assertAttribute('@local-graph', 'data-nodes', '3')
-        ->assertScript(JS_ERRORS, '[]');
+        ->assertNoJavaScriptErrors();
 });
