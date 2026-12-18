@@ -35,7 +35,7 @@ jobs:
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1.22.1
         with:
-          node-version: 24.22.2
+          node-version: 24
 
       - name: Cache Composer Dependencies
         uses: actions/cache@v6
@@ -192,7 +192,7 @@ jobs:
       - name: Setup Vite+
         uses: voidzero-dev/setup-vp@v1.22.1
         with:
-          node-version: 24.22.2
+          node-version: 24
 
       - name: Cache Composer Dependencies
         uses: actions/cache@v6
